@@ -1,11 +1,16 @@
 # java-utils
 
-Bir kere yazıp her yerde kullandığım Java kodlarını burada topluyorum. (Java code I write once and reuse everywhere, collected in one place.)
-Türkçeyi doğru işleyen yardımcılar, anotasyonla doğrulama ve bellek içi bir önbellek olacak. (There will be helpers that get Turkish right, annotation-based validation and an in-memory cache.)
-Java 17 ile yazılıyor ve JDK dışında bağımlılığı yok. (It targets Java 17 and has no dependencies beyond the JDK.)
+Java diliyle ilgili kod, araç ve bilgileri tek yerde topladığım depo. (A repository where I collect Java code, tools and knowledge in one place.)
+Her şeyin bir Türkçe bir de İngilizce hali var. (Everything comes in both Turkish and English.)
 
-Hazırlanıyor, modüller birkaç hafta içinde eklenecek. (Work in progress, the modules will be added over the next few weeks.)
+```
+tr/    Türkçe: kodlar, araclar, notlar (Turkish: code, tools, notes)
+en/    İngilizce: code, tools, notes (English: code, tools, notes)
+```
 
-Katkı kuralları: [Türkçe](docs/tr/CONTRIBUTING.md) · [English](docs/en/CONTRIBUTING.md) (Contributing guide)
+İlk kodlar Türkçe uyumlu yardımcılar, anotasyonla doğrulama ve bellek içi bir önbellek olacak. (The first code will be Turkish-aware helpers, annotation-based validation and an in-memory cache.)
+Hazırlanıyor, içerik önümüzdeki haftalarda eklenecek. (Work in progress, content will be added over the coming weeks.)
+
+Katkı kuralları: [Türkçe](tr/KATKI.md) · [English](en/CONTRIBUTING.md) (Contributing guide)
 
 Lisans: MIT, [LICENSE](LICENSE). (License: MIT.)

@@ -12,11 +12,13 @@ bildirimleri, düzeltmeler ve yeni yardımcılar memnuniyetle karşılanır.
 2. Derleyip testleri çalıştırın:
 
    ```sh
-   mvn verify
+   mvn -f en/code/pom.xml verify
+   mvn -f tr/kodlar/pom.xml verify
    ```
 
-3. Public bir fonksiyon ekler ya da değiştirirseniz modülün README'sini
-   ve `docs/tr` ile `docs/en` altındaki sayfalarını güncelleyin.
+3. Her değişiklik iki ağaca da girer: `en/code` (İngilizce yorumlar) ve
+   `tr/kodlar` (aynı kod, Türkçe yorumlarla). Public bir fonksiyon ekler ya da
+   değiştirirseniz modülün README'sini ikisinde de güncelleyin.
 
 ## Kod stili
 
