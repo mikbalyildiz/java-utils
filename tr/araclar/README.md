@@ -2,6 +2,11 @@
 
 [English](../../en/tools/README.md)
 
-`kodlar/` içindeki modüllerle yazılmış küçük çalıştırılabilir jar'lar; örneğin bir CSV temizleyici ya da sayıyı yazıya çeviren bir araç.
+Küçük, kullanıma hazır komut satırı araçları. Her biri tek başına çalışır,
+yalnızca bir klasörü kopyalayıp kullanabilirsiniz.
 Her araç kendi klasöründe durur; README dosyası nasıl derlenip
 çalıştırılacağını gösterir.
+
+| Araç | Ne işe yarar |
+| --- | --- |
+| [csvfix](csvfix/) | Excel ile diğer programlar arasında Türkçe harfleri bozulan CSV dosyalarını düzeltir |
