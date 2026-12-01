@@ -1,6 +1,6 @@
 # Katkıda bulunma
 
-[English](CONTRIBUTING.md) | **Türkçe**
+[English](../en/CONTRIBUTING.md) | **Türkçe**
 
 java-utils projesini geliştirmek için zaman ayırdığınız için teşekkürler. Hata
 bildirimleri, düzeltmeler ve yeni yardımcılar memnuniyetle karşılanır.
@@ -16,7 +16,7 @@ bildirimleri, düzeltmeler ve yeni yardımcılar memnuniyetle karşılanır.
    ```
 
 3. Public bir fonksiyon ekler ya da değiştirirseniz modülün README'sini
-   (hem `README.md` hem `README.tr.md`) güncelleyin.
+   ve `docs/tr` ile `docs/en` altındaki sayfalarını güncelleyin.
 
 ## Kod stili
 
