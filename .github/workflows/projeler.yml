@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [not-defteri, sinav-hazirla, tcmb-kur, gorev-api, klasor-duzenle, mdsite]
+        project: [not-defteri, sinav-hazirla, tcmb-kur, gorev-api, klasor-duzenle, mdsite, ders-programi, json-arac]
     defaults:
       run:
         working-directory: projeler/${{ matrix.project }}

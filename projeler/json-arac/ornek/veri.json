@@ -1,0 +1,12 @@
+{
+  "okul": "Atatürk Anadolu Lisesi",
+  "sehir": "İzmir",
+  "kurulus": 1965,
+  "aktif": true,
+  "ogrenciler": [
+    { "ad": "Ayşe", "soyad": "Yılmaz", "sinif": 11, "ortalama": 92.50, "kulupler": ["satranç", "robotik"] },
+    { "ad": "Mehmet", "soyad": "Demir", "sinif": 10, "ortalama": 78.25, "kulupler": [] },
+    { "ad": "Zeynep", "soyad": "Kaya, Öztürk", "sinif": 12, "ortalama": 88.0, "kulupler": ["tiyatro"], "burslu": true }
+  ],
+  "mudur": null
+}

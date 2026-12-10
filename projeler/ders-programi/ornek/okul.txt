@@ -1,0 +1,18 @@
+# Ornek okul yapilandirmasi
+# Satirlar "anahtar: deger" bicimindedir; '#' ile baslayan satirlar yok sayilir.
+
+gunler: Pazartesi, Sali, Carsamba, Persembe, Cuma
+saat: 6
+ardisik: 2
+
+# ogretmen: Ad | musait olmadigi saatler (Gun-Saat)
+ogretmen: Ayse | Pazartesi-1, Pazartesi-2
+ogretmen: Mehmet | Cuma-5, Cuma-6
+ogretmen: Zeynep
+ogretmen: Ali | Carsamba-1, Carsamba-2, Carsamba-3
+ogretmen: Elif
+
+# sinif: Ad | Ders=Ogretmen:haftalik saat, ...
+sinif: 9-A | Matematik=Ayse:6, Fizik=Mehmet:4, Turkce=Zeynep:5, Tarih=Ali:3, Ingilizce=Elif:4, Kimya=Mehmet:3
+sinif: 9-B | Matematik=Ayse:6, Fizik=Mehmet:4, Turkce=Zeynep:5, Tarih=Ali:3, Ingilizce=Elif:4, Biyoloji=Ali:2
+sinif: 10-A | Matematik=Ayse:5, Kimya=Mehmet:4, Turkce=Zeynep:4, Cografya=Ali:3, Ingilizce=Elif:4

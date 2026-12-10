@@ -15,7 +15,7 @@ Hazırlanıyor, içerik önümüzdeki haftalarda eklenecek. (Work in progress, c
 
 ## Projeler (Projects)
 
-Kopyalayıp hemen çalıştırabileceğin 6 hazır Java projesi [projeler/](projeler/) klasöründe. (Six ready-to-run Java projects are in [projeler/](projeler/).)
+Kopyalayıp hemen çalıştırabileceğin 8 hazır Java projesi [projeler/](projeler/) klasöründe. (Eight ready-to-run Java projects are in [projeler/](projeler/).)
 
 - [not-defteri](projeler/not-defteri/): öğretmenler için not ve harf notu hesaplama, HTML rapor. (Grade book for teachers.)
 - [sinav-hazirla](projeler/sinav-hazirla/): soru bankasından karışık sınav kitapçıkları ve cevap anahtarı. (Shuffled exam booklets and answer keys.)
@@ -23,6 +23,8 @@ Kopyalayıp hemen çalıştırabileceğin 6 hazır Java projesi [projeler/](proj
 - [gorev-api](projeler/gorev-api/): framework'süz REST API ve web arayüzü. (A REST API with no framework.)
 - [klasor-duzenle](projeler/klasor-duzenle/): dağınık klasörleri düzenleme, kopya bulma, geri alma. (Folder tidier with undo.)
 - [mdsite](projeler/mdsite/): Markdown'dan statik site üretici. (Static site generator.)
+- [ders-programi](projeler/ders-programi/): çakışmasız haftalık ders programı üretici. (School timetable generator.)
+- [json-arac](projeler/json-arac/): JSON biçimlendirme, doğrulama ve sorgu aracı. (JSON command-line toolkit.)
 
 Katkı kuralları: [Türkçe](tr/KATKI.md) · [English](en/CONTRIBUTING.md) (Contributing guide)
 
