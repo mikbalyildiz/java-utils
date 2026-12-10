@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Görevler</title>
+<style>
+  :root { --ana: #2563eb; --kenar: #e5e7eb; --soluk: #6b7280; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f9fafb; color: #111827; }
+  main { max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+  form { display: flex; gap: .5rem; margin-bottom: 1rem; }
+  input[type=text] { flex: 1; padding: .6rem .75rem; border: 1px solid var(--kenar); border-radius: 6px; font: inherit; }
+  button { padding: .6rem 1rem; border: 0; border-radius: 6px; background: var(--ana); color: #fff; font: inherit; cursor: pointer; }
+  button.ikincil { background: transparent; color: var(--soluk); padding: .25rem .5rem; }
+  button.ikincil:hover { color: #dc2626; }
+  .filtre { display: flex; gap: .5rem; margin-bottom: 1rem; }
+  .filtre button { background: #fff; color: #111827; border: 1px solid var(--kenar); }
+  .filtre button.secili { background: var(--ana); color: #fff; border-color: var(--ana); }
+  ul { list-style: none; padding: 0; margin: 0; background: #fff; border: 1px solid var(--kenar); border-radius: 8px; }
+  li { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border-bottom: 1px solid var(--kenar); }
+  li:last-child { border-bottom: 0; }
+  li.tamam span { text-decoration: line-through; color: var(--soluk); }
+  li span { flex: 1; }
+  .bos { color: var(--soluk); padding: 1rem; text-align: center; }
+  .hata { color: #dc2626; min-height: 1.25rem; margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Görevler</h1>
+  <form id="form">
+    <input id="baslik" type="text" placeholder="Yeni görev..." maxlength="200" autocomplete="off" required>
+    <button type="submit">Ekle</button>
+  </form>
+  <div class="hata" id="hata"></div>
+  <div class="filtre">
+    <button data-durum="" class="secili">Tümü</button>
+    <button data-durum="bekliyor">Bekleyen</button>
+    <button data-durum="tamam">Tamamlanan</button>
+  </div>
+  <ul id="liste"></ul>
+</main>
+<script>
+  const API = '/api/gorevler';
+  let durum = '';
+
+  const $ = (id) => document.getElementById(id);
+
+  async function istek(url, secenekler = {}) {
+    const yanit = await fetch(url, {
+      headers: { 'Content-Type': 'application/json' },
+      ...secenekler
+    });
+    if (yanit.status === 204) return null;
+    const veri = await yanit.json();
+    if (!yanit.ok) {
+      const detay = veri.detaylar ? ': ' + veri.detaylar.join(', ') : '';
+      throw new Error(veri.hata + detay);
+    }
+    return veri;
+  }
+
+  function goster(hata) { $('hata').textContent = hata ? hata.message : ''; }
+
+  async function yukle() {
+    try {
+      const gorevler = await istek(API + (durum ? '?durum=' + durum : ''));
+      const liste = $('liste');
+      liste.replaceChildren();
+      if (gorevler.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'bos';
+        li.textContent = 'Görev yok.';
+        liste.append(li);
+      }
+      for (const g of gorevler) {
+        const li = document.createElement('li');
+        if (g.tamamlandi) li.classList.add('tamam');
+
+        const kutu = document.createElement('input');
+        kutu.type = 'checkbox';
+        kutu.checked = g.tamamlandi;
+        kutu.addEventListener('change', () => degistir(g.id, kutu.checked));
+
+        const metin = document.createElement('span');
+        metin.textContent = g.baslik;
+
+        const sil = document.createElement('button');
+        sil.className = 'ikincil';
+        sil.title = 'Sil';
+        sil.textContent = '✕';
+        sil.addEventListener('click', () => kaldir(g.id));
+
+        li.append(kutu, metin, sil);
+        liste.append(li);
+      }
+      goster(null);
+    } catch (e) { goster(e); }
+  }
+
+  async function degistir(id, tamamlandi) {
+    try { await istek(`${API}/${id}`, { method: 'PUT', body: JSON.stringify({ tamamlandi }) }); }
+    catch (e) { goster(e); }
+    yukle();
+  }
+
+  async function kaldir(id) {
+    try { await istek(`${API}/${id}`, { method: 'DELETE' }); }
+    catch (e) { goster(e); }
+    yukle();
+  }
+
+  $('form').addEventListener('submit', async (olay) => {
+    olay.preventDefault();
+    const alan = $('baslik');
+    try {
+      await istek(API, { method: 'POST', body: JSON.stringify({ baslik: alan.value }) });
+      alan.value = '';
+      yukle();
+    } catch (e) { goster(e); }
+  });
+
+  document.querySelectorAll('.filtre button').forEach((b) => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.filtre button').forEach((x) => x.classList.remove('secili'));
+      b.classList.add('secili');
+      durum = b.dataset.durum;
+      yukle();
+    });
+  });
+
+  yukle();
+</script>
+</body>
+</html>

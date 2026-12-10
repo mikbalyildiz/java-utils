@@ -1,0 +1,6 @@
+target/
+cikti/
+*.class
+.idea/
+*.iml
+.vscode/

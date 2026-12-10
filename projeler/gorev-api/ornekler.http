@@ -1,0 +1,42 @@
+# Example requests for the VS Code REST Client / IntelliJ HTTP Client.
+@taban = http://localhost:8080
+
+### List all tasks
+GET {{taban}}/api/gorevler
+
+### List only completed tasks
+GET {{taban}}/api/gorevler?durum=tamam
+
+### List only pending tasks
+GET {{taban}}/api/gorevler?durum=bekliyor
+
+### Create a task
+POST {{taban}}/api/gorevler
+Content-Type: application/json
+
+{
+  "baslik": "Süt al",
+  "aciklama": "Market dönüşü"
+}
+
+### Fetch a single task
+GET {{taban}}/api/gorevler/1
+
+### Mark a task as done (omitted fields keep their value)
+PUT {{taban}}/api/gorevler/1
+Content-Type: application/json
+
+{
+  "tamamlandi": true
+}
+
+### Validation error example (422)
+POST {{taban}}/api/gorevler
+Content-Type: application/json
+
+{
+  "baslik": ""
+}
+
+### Delete a task
+DELETE {{taban}}/api/gorevler/1

@@ -1,0 +1,10 @@
+target/
+*.class
+*.iml
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+rapor.csv
+rapor.html
