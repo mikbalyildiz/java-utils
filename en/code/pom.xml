@@ -29,6 +29,7 @@
 
     <modules>
         <module>commons-tr</module>
+        <module>validator</module>
     </modules>
 
     <properties>
